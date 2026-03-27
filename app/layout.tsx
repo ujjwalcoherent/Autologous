@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Market Analysis Dashboard",
-  description: "Interactive dashboard with charts and analytics",
+  title: "Stakeholder Intelligence | U.S. & Europe Autologous Cell Therapy Market",
+  description: "Stakeholder Intelligence Framework for U.S. & Europe Autologous Cell Therapy Market",
 };
 
 export default function RootLayout({
