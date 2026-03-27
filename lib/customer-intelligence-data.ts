@@ -19,22 +19,22 @@ export interface CustomerIntelligenceData {
 }
 
 // Realistic customer name generators by type
-const residentialNames = [
-  'Solar Home', 'Rooftop Solar', 'Green Energy Home', 'SunPower Residential',
-  'HomeGrid Solar', 'Bright Home Energy', 'SolarEdge Home', 'EcoHome Solar',
-  'Smart Home Solar', 'Residential Power'
+const telecomNames = [
+  'DataLink Connectors', 'FiberNet Solutions', 'TeleCom Systems', 'NetConnect Corp',
+  'SignalPath Technologies', 'DataCenter Interconnects', 'CloudLink Systems', 'HyperScale Networks',
+  'RackConnect Solutions', 'FiberOptic Hub'
 ]
 
-const commercialNames = [
-  'Industrial Solar Park', 'Commercial Solar Solutions', 'Business Energy Center',
-  'Solar Power Plant', 'Corporate Solar Hub', 'Enterprise Energy', 'Solar Campus',
-  'Factory Solar System'
+const automotiveNames = [
+  'AutoConnect Systems', 'EV Harness Solutions', 'DriveLink Technologies',
+  'VehicleConnect Corp', 'AutoWire Systems', 'Mobility Connectors', 'EV Power Link',
+  'Automotive Interface Corp'
 ]
 
-const utilityNames = [
-  'Grid-Scale Solar Farm', 'Utility Solar Station', 'Power Grid Solar',
-  'Megawatt Solar Park', 'Regional Solar Utility', 'Solar Generation Station',
-  'Grid Solar Complex', 'Utility Power Station'
+const industrialNames = [
+  'Industrial Connector Hub', 'Factory Automation Links', 'PowerGrid Connectors',
+  'Heavy-Duty Connect', 'Machine Interface Systems', 'Automation Interconnect',
+  'Ruggedized Solutions', 'Industrial Signal Corp'
 ]
 
 const locationSuffixes = [
@@ -57,12 +57,12 @@ function generateCustomerName(region: string, endUserSegment: string, index: num
   const location = locationSuffixes[index % locationSuffixes.length]
 
   let baseName = ''
-  if (endUserSegment === 'Residential') {
-    baseName = residentialNames[index % residentialNames.length]
-  } else if (endUserSegment === 'Commercial and Industrial') {
-    baseName = commercialNames[index % commercialNames.length]
+  if (endUserSegment === 'Telecommunications & Data Centers') {
+    baseName = telecomNames[index % telecomNames.length]
+  } else if (endUserSegment === 'Automotive & Transportation') {
+    baseName = automotiveNames[index % automotiveNames.length]
   } else {
-    baseName = utilityNames[index % utilityNames.length]
+    baseName = industrialNames[index % industrialNames.length]
   }
 
   return `${prefix} ${baseName} ${location}`
@@ -94,9 +94,15 @@ function generateCustomerCount(region: string, endUserSegment: string): number {
 
   // Base multipliers by end user type
   const segmentMultipliers: Record<string, number> = {
-    'Residential': 1.5,              // Most common
-    'Commercial and Industrial': 1.0, // Medium
-    'Utility-scale': 0.4              // Fewer but larger projects
+    'Telecommunications & Data Centers': 1.3,
+    'Automotive & Transportation': 1.5,
+    'Consumer Electronics': 1.2,
+    'Industrial Machinery & Automation': 1.0,
+    'Energy & Power': 0.8,
+    'Aerospace & Defense': 0.5,
+    'Healthcare / Medical Devices': 0.6,
+    'Marine & Subsea': 0.3,
+    'Others (Construction, Smart Infrastructure, etc.)': 0.4
   }
 
   // Base count range
@@ -133,9 +139,15 @@ export function generateCustomerIntelligenceData(): CustomerIntelligenceData[] {
   ]
 
   const endUserSegments = [
-    'Residential',
-    'Commercial and Industrial',
-    'Utility-scale'
+    'Telecommunications & Data Centers',
+    'Automotive & Transportation',
+    'Consumer Electronics',
+    'Industrial Machinery & Automation',
+    'Energy & Power',
+    'Aerospace & Defense',
+    'Healthcare / Medical Devices',
+    'Marine & Subsea',
+    'Others (Construction, Smart Infrastructure, etc.)'
   ]
 
   const data: CustomerIntelligenceData[] = []
@@ -152,8 +164,8 @@ export function generateCustomerIntelligenceData(): CustomerIntelligenceData[] {
           name: generateCustomerName(region, endUserSegment, i),
           region,
           endUserSegment,
-          type: endUserSegment === 'Residential' ? 'residential'
-                : endUserSegment === 'Commercial and Industrial' ? 'commercial'
+          type: endUserSegment === 'Consumer Electronics' ? 'residential'
+                : endUserSegment === 'Industrial Machinery & Automation' ? 'commercial'
                 : 'utility'
         })
       }
@@ -363,12 +375,22 @@ export function parseCustomerIntelligenceFromData(rows: Record<string, any>[]): 
     let normalizedSegment = endUserSegment || null
     if (endUserSegment) {
       const lowerSegment = endUserSegment.toLowerCase()
-      if (lowerSegment.includes('residential') || lowerSegment.includes('home')) {
-        normalizedSegment = 'Residential'
-      } else if (lowerSegment.includes('commercial') || lowerSegment.includes('industrial')) {
-        normalizedSegment = 'Commercial and Industrial'
-      } else if (lowerSegment.includes('utility') || lowerSegment.includes('grid')) {
-        normalizedSegment = 'Utility-scale'
+      if (lowerSegment.includes('telecom') || lowerSegment.includes('data center')) {
+        normalizedSegment = 'Telecommunications & Data Centers'
+      } else if (lowerSegment.includes('automotive') || lowerSegment.includes('transportation')) {
+        normalizedSegment = 'Automotive & Transportation'
+      } else if (lowerSegment.includes('consumer') || lowerSegment.includes('electronics')) {
+        normalizedSegment = 'Consumer Electronics'
+      } else if (lowerSegment.includes('industrial') || lowerSegment.includes('automation')) {
+        normalizedSegment = 'Industrial Machinery & Automation'
+      } else if (lowerSegment.includes('energy') || lowerSegment.includes('power')) {
+        normalizedSegment = 'Energy & Power'
+      } else if (lowerSegment.includes('aerospace') || lowerSegment.includes('defense')) {
+        normalizedSegment = 'Aerospace & Defense'
+      } else if (lowerSegment.includes('healthcare') || lowerSegment.includes('medical')) {
+        normalizedSegment = 'Healthcare / Medical Devices'
+      } else if (lowerSegment.includes('marine') || lowerSegment.includes('subsea')) {
+        normalizedSegment = 'Marine & Subsea'
       } else {
         normalizedSegment = endUserSegment
       }
@@ -379,14 +401,23 @@ export function parseCustomerIntelligenceFromData(rows: Record<string, any>[]): 
       for (const key in row) {
         if (key.startsWith('_')) continue
         const value = String(row[key] || '').toLowerCase()
-        if (value.includes('residential') || value.includes('home')) {
-          normalizedSegment = 'Residential'
+        if (value.includes('telecom') || value.includes('data center')) {
+          normalizedSegment = 'Telecommunications & Data Centers'
           break
-        } else if (value.includes('commercial') || value.includes('industrial')) {
-          normalizedSegment = 'Commercial and Industrial'
+        } else if (value.includes('automotive') || value.includes('transportation')) {
+          normalizedSegment = 'Automotive & Transportation'
           break
-        } else if (value.includes('utility') || value.includes('grid')) {
-          normalizedSegment = 'Utility-scale'
+        } else if (value.includes('consumer electronics')) {
+          normalizedSegment = 'Consumer Electronics'
+          break
+        } else if (value.includes('industrial') || value.includes('automation')) {
+          normalizedSegment = 'Industrial Machinery & Automation'
+          break
+        } else if (value.includes('energy') || value.includes('power')) {
+          normalizedSegment = 'Energy & Power'
+          break
+        } else if (value.includes('aerospace') || value.includes('defense')) {
+          normalizedSegment = 'Aerospace & Defense'
           break
         }
       }

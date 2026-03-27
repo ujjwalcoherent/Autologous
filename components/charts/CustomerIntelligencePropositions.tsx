@@ -10,7 +10,8 @@ interface Proposition1Row {
   businessOverview: string
   industryVertical: string
   totalAnnualRevenue: string
-  customerSize: string
+  primaryFocusAreas: string
+  ownershipType: string
   keyContactPerson: string
   designation: string
   emailAddress: string
@@ -20,74 +21,96 @@ interface Proposition1Row {
 }
 
 interface Proposition2Row extends Proposition1Row {
-  keyBuyingCriteria: string
+  primaryMotivation: string
   keyPainPoints: string
   upcomingTriggers: string
-  budgetOwnership: string
-  procurementModel: string
-  preferredEngagement: string
 }
 
 interface Proposition3Row extends Proposition2Row {
+  budgetOwnership: string
+  procurementModel: string
+  preferredEngagement: string
+  contractPreference: string
   preferredSolutionType: string
   preferredDeployment: string
+  integrationRequirements: string
   performanceExpectations: string
   benchmarkingSummary: string
   additionalNotes: string
 }
 
 const industrialVerticals = [
-  'Real estate investment managers',
-  'REITs',
-  'Private equity real estate funds',
-  'Asset managers',
-  'Institutional property owners',
-  'Valuation / appraisal firms'
+  'Automotive',
+  'Telecom',
+  'Data Centers',
+  'Industrial',
+  'Aerospace & Defense',
+  'Energy',
+  'Consumer Electronics',
+  'Healthcare'
 ]
 
-const customerSizes = ['Enterprise (500+)', 'Mid-Market (100-499)', 'SMB (10-99)', 'Large Enterprise (1000+)']
-const buyingCriteria = [
-  'Data accuracy & coverage',
-  'Integration capabilities',
-  'Cost-effectiveness',
-  'Scalability',
-  'Real-time analytics',
-  'Regulatory compliance'
+const focusAreas = [
+  'Design & Engineering, High-Speed/Data Connectors',
+  'Materials & Plating, RF & Fiber Optic Connectors',
+  'Manufacturing & Assembly, Testing & Validation',
+  'High-Speed/Data Connectors, Design & Engineering',
+  'RF & Fiber Optic Connectors, Materials & Plating',
+  'Testing & Validation, Manufacturing & Assembly'
 ]
+
+const ownershipTypes = ['Public', 'Private', 'Partnership', 'Public', 'Private', 'Private']
+
+const motivations = [
+  'High-speed data transmission, reliability',
+  'Miniaturization, cost optimization',
+  'Compliance with standards, reliability',
+  'Cost optimization, high-speed data transmission',
+  'Reliability, miniaturization'
+]
+
 const painPoints = [
-  'Fragmented data sources',
-  'Manual valuation processes',
-  'Lack of real-time market insights',
-  'Poor integration with existing systems',
-  'High cost of legacy platforms',
-  'Difficulty in portfolio risk assessment'
+  'Signal loss, connector durability',
+  'Miniaturization challenges, supply chain disruptions',
+  'Compatibility issues, cost pressures',
+  'Connector durability, miniaturization challenges',
+  'Supply chain disruptions, signal loss'
 ]
+
 const triggers = [
-  'Digital transformation initiative',
-  'Regulatory compliance deadline',
-  'Portfolio expansion plans',
-  'Cost reduction mandate',
-  'Legacy system end-of-life',
-  'M&A activity'
+  '5G rollout, data center upgrades',
+  'EV expansion, industrial automation',
+  'Aerospace modernization, renewable energy projects',
+  'Data center upgrades, EV expansion',
+  '5G rollout, industrial automation'
 ]
-const budgetOwners = ['CTO', 'CFO', 'VP of Technology', 'Head of Real Estate Operations', 'Chief Investment Officer', 'Managing Director']
-const procurementModels = ['Direct procurement', 'RFP process', 'Vendor panel', 'Strategic partnership', 'Consultant-led']
-const engagementTypes = ['SaaS subscription', 'Enterprise license', 'Managed service', 'Consulting + platform', 'Hybrid engagement']
-const solutionTypes = ['Cloud-based SaaS', 'On-premise enterprise', 'Hybrid deployment', 'API-first platform', 'Managed analytics']
-const deploymentModels = ['Cloud (AWS/Azure)', 'On Premise', 'Hybrid Cloud', 'Multi-cloud', 'Private Cloud']
+
+const budgetOwners = ['Engineering', 'Procurement', 'R&D', 'Operations', 'IT Infrastructure']
+const procurementModels = ['Direct sourcing from manufacturers', 'Distributor-led procurement', 'OEM partnerships', 'Hybrid sourcing', 'Direct sourcing from manufacturers']
+const engagementTypes = ['Component supplier', 'Solution provider', 'Design partner', 'Full-system integrator', 'Component supplier']
+const contractPreferences = ['Long-term supply agreements', 'Annual contracts', 'Volume-based pricing', 'Project-based sourcing', 'Long-term supply agreements']
+const solutionTypes = ['Standard connectors', 'Customized connectors', 'High-speed connectors', 'Ruggedized connectors', 'Fiber optic solutions']
+const deploymentModels = ['Embedded within equipment', 'Modular integration', 'Retrofit applications', 'Embedded within equipment', 'Modular integration']
+const integrationReqs = [
+  'Compatibility with cables, PCBs, compliance with IEC/ISO standards',
+  'Interoperability with existing infrastructure, PCB compatibility',
+  'Compliance with IEC/ISO standards, system integration',
+  'PCB compatibility, interoperability with existing infrastructure',
+  'System integration, compliance with IEC/ISO standards'
+]
 const performanceExpects = [
-  '99.9% uptime SLA',
-  'Sub-second query response',
-  'Daily data refresh',
-  'Real-time streaming',
-  'Weekly model updates'
+  'High data rates, low signal loss, durability',
+  'Thermal resistance, compliance with safety standards',
+  'Durability, high data rates, low signal loss',
+  'Low signal loss, thermal resistance',
+  'Compliance with safety standards, durability'
 ]
 
 const companyNames = [
-  'Brookfield Asset Management', 'CBRE Group', 'JLL (Jones Lang LaSalle)', 'Cushman & Wakefield',
-  'Prologis Inc.', 'Simon Property Group', 'Digital Realty Trust', 'Equity Residential',
-  'Boston Properties', 'Vornado Realty Trust', 'Welltower Inc.', 'Realty Income Corp',
-  'Alexandria Real Estate', 'Ventas Inc.', 'Kimco Realty'
+  'TE Connectivity', 'Amphenol Corporation', 'Molex LLC', 'JAE Electronics',
+  'Hirose Electric', 'Smiths Interconnect', 'ITT Inc.', 'Bel Fuse Inc.',
+  'Radiall SA', 'Fischer Connectors', 'LEMO Group', 'Samtec Inc.',
+  'Harting Technology', 'Phoenix Contact', 'Weidmüller Interface'
 ]
 
 const contactNames = [
@@ -98,21 +121,22 @@ const contactNames = [
 ]
 
 const designations = [
-  'VP, Technology & Innovation', 'Director of Data Strategy', 'Head of Real Estate Analytics',
-  'Chief Technology Officer', 'SVP, Portfolio Management', 'Director of Investments',
-  'Head of Digital Transformation', 'Managing Director, Technology', 'VP, Asset Management',
-  'Director of Operations', 'Chief Investment Officer', 'Head of Valuation',
-  'VP, Strategic Initiatives', 'Director of PropTech', 'Head of Research & Analytics'
+  'VP, Engineering', 'Director of Procurement', 'Head of R&D',
+  'Chief Technology Officer', 'SVP, Operations', 'Director of Product Development',
+  'Head of Manufacturing', 'Managing Director', 'VP, Quality Assurance',
+  'Director of Supply Chain', 'Chief Operations Officer', 'Head of Connector Engineering',
+  'VP, Strategic Sourcing', 'Director of Design Engineering', 'Head of Testing & Validation'
 ]
 
 function generateProp1Data(): Proposition1Row[] {
   return companyNames.map((name, i) => ({
     sNo: i + 1,
     customerName: name,
-    businessOverview: `Leading ${industrialVerticals[i % industrialVerticals.length].toLowerCase()} with diversified portfolio across commercial, residential, and industrial real estate sectors`,
+    businessOverview: `Leading connector manufacturer with operations in ${industrialVerticals[i % industrialVerticals.length].toLowerCase()} sector, serving global OEMs and EMS providers`,
     industryVertical: industrialVerticals[i % industrialVerticals.length],
-    totalAnnualRevenue: `$${(Math.floor(Math.random() * 45000) + 5000)}M`,
-    customerSize: customerSizes[i % customerSizes.length],
+    totalAnnualRevenue: `$${(Math.floor(Math.random() * 15000) + 500)}M`,
+    primaryFocusAreas: focusAreas[i % focusAreas.length],
+    ownershipType: ownershipTypes[i % ownershipTypes.length],
     keyContactPerson: contactNames[i],
     designation: designations[i],
     emailAddress: `${contactNames[i].split(' ')[0].toLowerCase()}.${contactNames[i].split(' ')[1].toLowerCase()}@${name.split(' ')[0].toLowerCase().replace(/[^a-z]/g, '')}.com`,
@@ -125,23 +149,25 @@ function generateProp1Data(): Proposition1Row[] {
 function generateProp2Data(): Proposition2Row[] {
   return generateProp1Data().map((row, i) => ({
     ...row,
-    keyBuyingCriteria: buyingCriteria[i % buyingCriteria.length],
+    primaryMotivation: motivations[i % motivations.length],
     keyPainPoints: painPoints[i % painPoints.length],
-    upcomingTriggers: triggers[i % triggers.length],
-    budgetOwnership: budgetOwners[i % budgetOwners.length],
-    procurementModel: procurementModels[i % procurementModels.length],
-    preferredEngagement: engagementTypes[i % engagementTypes.length]
+    upcomingTriggers: triggers[i % triggers.length]
   }))
 }
 
 function generateProp3Data(): Proposition3Row[] {
   return generateProp2Data().map((row, i) => ({
     ...row,
+    budgetOwnership: budgetOwners[i % budgetOwners.length],
+    procurementModel: procurementModels[i % procurementModels.length],
+    preferredEngagement: engagementTypes[i % engagementTypes.length],
+    contractPreference: contractPreferences[i % contractPreferences.length],
     preferredSolutionType: solutionTypes[i % solutionTypes.length],
     preferredDeployment: deploymentModels[i % deploymentModels.length],
+    integrationRequirements: integrationReqs[i % integrationReqs.length],
     performanceExpectations: performanceExpects[i % performanceExpects.length],
-    benchmarkingSummary: `${['High', 'Medium-High', 'Medium', 'Strong'][i % 4]} potential — ${['early-stage digital adopter', 'mature tech stack with integration needs', 'legacy systems requiring modernization', 'cloud-first strategy with API focus'][i % 4]}`,
-    additionalNotes: `${['Priority target for Q2 outreach', 'Follow-up scheduled post-conference', 'RFP expected in next quarter', 'Currently evaluating 3 vendors', 'Strong fit for premium tier'][i % 5]}`
+    benchmarkingSummary: `${['High', 'Medium-High', 'Medium', 'Strong'][i % 4]} potential — ${['established connector manufacturer with broad portfolio', 'specialized in high-speed data connectors', 'strong in ruggedized and military-grade connectors', 'growing presence in fiber optic connector space'][i % 4]}`,
+    additionalNotes: `${['Priority target for Q2 outreach', 'Follow-up scheduled post-Electronica', 'RFP expected in next quarter', 'Currently evaluating 3 connector suppliers', 'Strong fit for premium tier'][i % 5]}`
   }))
 }
 
@@ -183,7 +209,7 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
 
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
         <p className="text-sm font-semibold text-blue-900">
-          Global PropTech Market - Customer Database
+          Global Cable Connectors Market - Customer Database
         </p>
         <p className="text-xs text-blue-700 mt-1">
           Verified directory and insight on customers
@@ -202,7 +228,7 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
-            Proposition {num} - {num === 1 ? 'Basic' : num === 2 ? 'Advance' : 'Premium'}
+            Proposition {num} - {num === 1 ? 'Standard' : num === 2 ? 'Advance' : 'Premium'}
           </button>
         ))}
       </div>
@@ -218,7 +244,7 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
         />
       </div>
 
-      {/* Proposition 1 - Basic */}
+      {/* Proposition 1 - Standard */}
       {activeProposition === 1 && (
         <div className="border rounded-lg overflow-hidden">
           <div className="overflow-x-auto overflow-y-auto" style={{ maxHeight: height ? height - 120 : 500 }}>
@@ -226,15 +252,16 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
               <thead>
                 <tr>
                   <th rowSpan={2} className={thClass}>S.No.</th>
-                  <th colSpan={5} className={groupHeaderClass}>Customer Information</th>
+                  <th colSpan={6} className={groupHeaderClass}>Customer Information</th>
                   <th colSpan={6} className={groupHeaderClass}>Contact Details</th>
                 </tr>
                 <tr>
                   <th className={thClass}>Customer Name / Company Name</th>
-                  <th className={thClass}>Business Overview</th>
-                  <th className={thClass}>Industry Vertical</th>
+                  <th className={thClass}>Business Overview<br/><span className="font-normal text-[10px]">(Scale of Operations, Role in Cable Connector Ecosystem, Geographic Presence)</span></th>
+                  <th className={thClass}>Industry Vertical<br/><span className="font-normal text-[10px]">(Automotive, Telecom, Data Centers, Industrial, Aerospace & Defense, Energy, Consumer Electronics, Healthcare)</span></th>
                   <th className={thClass}>Total Annual Revenue (US$ Million)</th>
-                  <th className={thClass}>Customer Size / Scale</th>
+                  <th className={thClass}>Primary Cable Connector Focus Areas<br/><span className="font-normal text-[10px]">(Design & Engineering, Materials & Plating, Manufacturing & Assembly, High-Speed/Data Connectors, RF & Fiber Optic Connectors, Testing & Validation)</span></th>
+                  <th className={thClass}>Ownership Type<br/><span className="font-normal text-[10px]">(Public / Private / Partnership)</span></th>
                   <th className={thClass}>Key Contact Person</th>
                   <th className={thClass}>Designation / Role</th>
                   <th className={thClass}>Email Address</th>
@@ -251,7 +278,8 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
                     <td className={tdWrapClass}>{row.businessOverview}</td>
                     <td className={tdClass}>{row.industryVertical}</td>
                     <td className={tdClass}>{row.totalAnnualRevenue}</td>
-                    <td className={tdClass}>{row.customerSize}</td>
+                    <td className={tdWrapClass}>{row.primaryFocusAreas}</td>
+                    <td className={tdClass}>{row.ownershipType}</td>
                     <td className={tdClass}>{row.keyContactPerson}</td>
                     <td className={tdClass}>{row.designation}</td>
                     <td className={tdClass}>{row.emailAddress}</td>
@@ -274,29 +302,26 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
               <thead>
                 <tr>
                   <th rowSpan={2} className={thClass}>S.No.</th>
-                  <th colSpan={5} className={groupHeaderClass}>Customer Information</th>
+                  <th colSpan={6} className={groupHeaderClass}>Customer Information</th>
                   <th colSpan={6} className={groupHeaderClass}>Contact Details</th>
                   <th colSpan={3} className={groupHeaderClass}>Professional Drivers</th>
-                  <th colSpan={3} className={groupHeaderClass}>Purchasing Behaviour Metrics</th>
                 </tr>
                 <tr>
                   <th className={thClass}>Customer Name / Company Name</th>
-                  <th className={thClass}>Business Overview</th>
-                  <th className={thClass}>Industry Vertical</th>
+                  <th className={thClass}>Business Overview<br/><span className="font-normal text-[10px]">(Scale of Operations, Role in Cable Connector Ecosystem, Geographic Presence)</span></th>
+                  <th className={thClass}>Industry Vertical<br/><span className="font-normal text-[10px]">(Automotive, Telecom, Data Centers, Industrial, Aerospace & Defense, Energy, Consumer Electronics, Healthcare)</span></th>
                   <th className={thClass}>Total Annual Revenue (US$ Million)</th>
-                  <th className={thClass}>Customer Size / Scale</th>
+                  <th className={thClass}>Primary Cable Connector Focus Areas<br/><span className="font-normal text-[10px]">(Design & Engineering, Materials & Plating, Manufacturing & Assembly, High-Speed/Data Connectors, RF & Fiber Optic Connectors, Testing & Validation)</span></th>
+                  <th className={thClass}>Ownership Type<br/><span className="font-normal text-[10px]">(Public / Private / Partnership)</span></th>
                   <th className={thClass}>Key Contact Person</th>
                   <th className={thClass}>Designation / Role</th>
                   <th className={thClass}>Email Address</th>
                   <th className={thClass}>Phone / WhatsApp Number</th>
                   <th className={thClass}>LinkedIn Profile</th>
                   <th className={thClass}>Website URL</th>
-                  <th className={thClass}>Key Buying Criteria</th>
-                  <th className={thClass}>Key Pain Points</th>
-                  <th className={thClass}>Upcoming Triggers and Initiatives</th>
-                  <th className={thClass}>Budget Ownership</th>
-                  <th className={thClass}>Procurement Model</th>
-                  <th className={thClass}>Preferred Engagement Type</th>
+                  <th className={thClass}>Primary Motivation for Connector Procurement<br/><span className="font-normal text-[10px]">(High-speed data transmission, reliability, miniaturization, cost optimization, compliance with standards)</span></th>
+                  <th className={thClass}>Key Pain Points<br/><span className="font-normal text-[10px]">(Signal loss, connector durability, miniaturization challenges, supply chain disruptions, compatibility issues, cost pressures)</span></th>
+                  <th className={thClass}>Upcoming Triggers and Initiatives<br/><span className="font-normal text-[10px]">(5G rollout, EV expansion, data center upgrades, industrial automation, aerospace modernization, renewable energy projects)</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -307,19 +332,17 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
                     <td className={tdWrapClass}>{row.businessOverview}</td>
                     <td className={tdClass}>{row.industryVertical}</td>
                     <td className={tdClass}>{row.totalAnnualRevenue}</td>
-                    <td className={tdClass}>{row.customerSize}</td>
+                    <td className={tdWrapClass}>{row.primaryFocusAreas}</td>
+                    <td className={tdClass}>{row.ownershipType}</td>
                     <td className={tdClass}>{row.keyContactPerson}</td>
                     <td className={tdClass}>{row.designation}</td>
                     <td className={tdClass}>{row.emailAddress}</td>
                     <td className={tdClass}>{row.phone}</td>
                     <td className={tdClass}>{row.linkedIn}</td>
                     <td className={tdClass}>{row.websiteUrl}</td>
-                    <td className={tdWrapClass}>{row.keyBuyingCriteria}</td>
+                    <td className={tdWrapClass}>{row.primaryMotivation}</td>
                     <td className={tdWrapClass}>{row.keyPainPoints}</td>
                     <td className={tdWrapClass}>{row.upcomingTriggers}</td>
-                    <td className={tdClass}>{row.budgetOwnership}</td>
-                    <td className={tdClass}>{row.procurementModel}</td>
-                    <td className={tdClass}>{row.preferredEngagement}</td>
                   </tr>
                 ))}
               </tbody>
@@ -336,35 +359,38 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
               <thead>
                 <tr>
                   <th rowSpan={2} className={thClass}>S.No.</th>
-                  <th colSpan={5} className={groupHeaderClass}>Customer Information</th>
+                  <th colSpan={6} className={groupHeaderClass}>Customer Information</th>
                   <th colSpan={6} className={groupHeaderClass}>Contact Details</th>
                   <th colSpan={3} className={groupHeaderClass}>Professional Drivers</th>
-                  <th colSpan={3} className={groupHeaderClass}>Purchasing Behaviour Metrics</th>
-                  <th colSpan={3} className={groupHeaderClass}>Solution Requirements</th>
+                  <th colSpan={4} className={groupHeaderClass}>Purchasing Behaviour Metrics</th>
+                  <th colSpan={4} className={groupHeaderClass}>Solution Requirements</th>
                   <th colSpan={2} className={groupHeaderClass}>CMI Insights</th>
                 </tr>
                 <tr>
                   <th className={thClass}>Customer Name / Company Name</th>
-                  <th className={thClass}>Business Overview</th>
-                  <th className={thClass}>Industry Vertical</th>
+                  <th className={thClass}>Business Overview<br/><span className="font-normal text-[10px]">(Scale of Operations, Role in Cable Connector Ecosystem, Geographic Presence)</span></th>
+                  <th className={thClass}>Industry Vertical<br/><span className="font-normal text-[10px]">(Automotive, Telecom, Data Centers, Industrial, Aerospace & Defense, Energy, Consumer Electronics, Healthcare)</span></th>
                   <th className={thClass}>Total Annual Revenue (US$ Million)</th>
-                  <th className={thClass}>Customer Size / Scale</th>
+                  <th className={thClass}>Primary Cable Connector Focus Areas<br/><span className="font-normal text-[10px]">(Design & Engineering, Materials & Plating, Manufacturing & Assembly, High-Speed/Data Connectors, RF & Fiber Optic Connectors, Testing & Validation)</span></th>
+                  <th className={thClass}>Ownership Type<br/><span className="font-normal text-[10px]">(Public / Private / Partnership)</span></th>
                   <th className={thClass}>Key Contact Person</th>
                   <th className={thClass}>Designation / Role</th>
                   <th className={thClass}>Email Address</th>
                   <th className={thClass}>Phone / WhatsApp Number</th>
                   <th className={thClass}>LinkedIn Profile</th>
                   <th className={thClass}>Website URL</th>
-                  <th className={thClass}>Key Buying Criteria</th>
-                  <th className={thClass}>Key Pain Points</th>
-                  <th className={thClass}>Upcoming Triggers and Initiatives</th>
-                  <th className={thClass}>Budget Ownership</th>
-                  <th className={thClass}>Procurement Model</th>
-                  <th className={thClass}>Preferred Engagement Type</th>
-                  <th className={thClass}>Preferred Solution Type</th>
-                  <th className={thClass}>Preferred Deployment Model</th>
-                  <th className={thClass}>Performance Expectations</th>
-                  <th className={thClass}>Customer Benchmarking Summary</th>
+                  <th className={thClass}>Primary Motivation for Connector Procurement<br/><span className="font-normal text-[10px]">(High-speed data transmission, reliability, miniaturization, cost optimization, compliance with standards)</span></th>
+                  <th className={thClass}>Key Pain Points<br/><span className="font-normal text-[10px]">(Signal loss, connector durability, miniaturization challenges, supply chain disruptions, compatibility issues, cost pressures)</span></th>
+                  <th className={thClass}>Upcoming Triggers and Initiatives<br/><span className="font-normal text-[10px]">(5G rollout, EV expansion, data center upgrades, industrial automation, aerospace modernization, renewable energy projects)</span></th>
+                  <th className={thClass}>Budget Ownership<br/><span className="font-normal text-[10px]">(Engineering, Procurement, R&D, Operations, IT Infrastructure)</span></th>
+                  <th className={thClass}>Procurement Model<br/><span className="font-normal text-[10px]">(Direct sourcing, distributor-led, OEM partnerships, hybrid sourcing)</span></th>
+                  <th className={thClass}>Preferred Engagement Type<br/><span className="font-normal text-[10px]">(Component supplier, solution provider, design partner, full-system integrator)</span></th>
+                  <th className={thClass}>Contract Preference<br/><span className="font-normal text-[10px]">(Long-term supply agreements, annual contracts, volume-based pricing, project-based sourcing)</span></th>
+                  <th className={thClass}>Preferred Solution Type<br/><span className="font-normal text-[10px]">(Standard, customized, high-speed, ruggedized, fiber optic)</span></th>
+                  <th className={thClass}>Preferred Deployment Model<br/><span className="font-normal text-[10px]">(Embedded within equipment, modular integration, retrofit applications)</span></th>
+                  <th className={thClass}>Integration Requirements<br/><span className="font-normal text-[10px]">(Compatibility with cables, PCBs, systems, compliance with IEC/ISO standards)</span></th>
+                  <th className={thClass}>Performance Expectations<br/><span className="font-normal text-[10px]">(High data rates, low signal loss, durability, thermal resistance, compliance with safety standards)</span></th>
+                  <th className={thClass}>Customer Benchmarking Summary (Potential Customers)</th>
                   <th className={thClass}>Additional Comments / Notes By CMI Team</th>
                 </tr>
               </thead>
@@ -376,21 +402,24 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
                     <td className={tdWrapClass}>{row.businessOverview}</td>
                     <td className={tdClass}>{row.industryVertical}</td>
                     <td className={tdClass}>{row.totalAnnualRevenue}</td>
-                    <td className={tdClass}>{row.customerSize}</td>
+                    <td className={tdWrapClass}>{row.primaryFocusAreas}</td>
+                    <td className={tdClass}>{row.ownershipType}</td>
                     <td className={tdClass}>{row.keyContactPerson}</td>
                     <td className={tdClass}>{row.designation}</td>
                     <td className={tdClass}>{row.emailAddress}</td>
                     <td className={tdClass}>{row.phone}</td>
                     <td className={tdClass}>{row.linkedIn}</td>
                     <td className={tdClass}>{row.websiteUrl}</td>
-                    <td className={tdWrapClass}>{row.keyBuyingCriteria}</td>
+                    <td className={tdWrapClass}>{row.primaryMotivation}</td>
                     <td className={tdWrapClass}>{row.keyPainPoints}</td>
                     <td className={tdWrapClass}>{row.upcomingTriggers}</td>
                     <td className={tdClass}>{row.budgetOwnership}</td>
-                    <td className={tdClass}>{row.procurementModel}</td>
+                    <td className={tdWrapClass}>{row.procurementModel}</td>
                     <td className={tdClass}>{row.preferredEngagement}</td>
-                    <td className={tdClass}>{row.preferredSolutionType}</td>
+                    <td className={tdWrapClass}>{row.contractPreference}</td>
+                    <td className={tdWrapClass}>{row.preferredSolutionType}</td>
                     <td className={tdClass}>{row.preferredDeployment}</td>
+                    <td className={tdWrapClass}>{row.integrationRequirements}</td>
                     <td className={tdWrapClass}>{row.performanceExpectations}</td>
                     <td className={tdWrapClass}>{row.benchmarkingSummary}</td>
                     <td className={tdWrapClass}>{row.additionalNotes}</td>
@@ -406,7 +435,7 @@ export default function CustomerIntelligencePropositions({ title, height }: Prop
       <div className="mt-4 flex gap-4 text-xs text-gray-500">
         <span>Showing {activeProposition === 1 ? filterBySearch(prop1Data).length : activeProposition === 2 ? filterBySearch(prop2Data).length : filterBySearch(prop3Data).length} of 15 customers</span>
         <span>|</span>
-        <span>Proposition {activeProposition}: {activeProposition === 1 ? '12 columns' : activeProposition === 2 ? '18 columns' : '23 columns'}</span>
+        <span>Proposition {activeProposition}: {activeProposition === 1 ? '13 columns' : activeProposition === 2 ? '16 columns' : '26 columns'}</span>
       </div>
     </div>
   )
